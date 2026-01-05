@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>針交換（Needle change） 音声ガイド</title>
+<style>
+  :root {
+    --border:#e5e7eb;
+    --text:#111827;
+    --muted:#6b7280;
+    --bg:#ffffff;
+    --chip:#f3f4f6;
+    --btn:#f3f4f6;
+    --btn-border:#d1d5db;
+    --btn-text:#111827;
+    --accent:#2563eb;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+    margin: 18px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .note {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-width: 980px;
+    background: #fff;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .label {
+    display:inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  select {
+    flex: 1;
+    min-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid var(--btn-border);
+    border-radius: 10px;
+    font-size: 16px;
+    background: #fff;
+  }
+  .navbtn {
+    padding: 10px 14px;
+    border: 1px solid var(--btn-border);
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: 15px;
+  }
+  .navbtn:disabled {
+    opacity: .45;
+  }
+  .section-title {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .jp {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+  }
+  .en {
+    font-size: 18px;
+    margin: 6px 0 10px;
+  }
+  .controls {
+    display:flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0 8px;
+  }
+  .btn {
+    padding: 10px 14px;
+    border: 1px solid var(--btn-border);
+    border-radius: 10px;
+    background: var(--btn);
+    font-size: 15px;
+  }
+  .btn .icon {
+    display:inline-block;
+    width: 20px;
+    text-align:center;
+    margin-right: 4px;
+  }
+  .status {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  audio {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .footnote {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <h1>針交換（Needle change）（Needle change） 音声ガイド</h1>
+  <p class="note">※必ず GitHub Pages（https://○○.github.io/...）の URL で開いてください。<br>
+  iPhone / iPad では自動再生できないため、下の再生ボタンを押してください。</p>
+
+  <div class="card">
+    <div class="row">
+      <span class="label">ステップ選択</span>
+      <select id="stepSelect" aria-label="ステップ選択"></select>
+      <button class="navbtn" id="prevBtn">← 前</button>
+      <button class="navbtn" id="nextBtn">次 →</button>
+    </div>
+
+    <div class="section-title">日本語（内容）</div>
+    <div class="jp" id="jpText"></div>
+
+    <div class="section-title">English（Script）</div>
+    <div class="en" id="enText"></div>
+
+    <div class="controls">
+      <button class="btn" id="playBtn"><span class="icon">▶</span>再生 / Play</button>
+      <button class="btn" id="pauseBtn"><span class="icon">⏸</span>一時停止 / Pause</button>
+      <button class="btn" id="replayBtn"><span class="icon">↻</span>もう一度 / Replay</button>
+    </div>
+
+    <div class="status" id="statusText">待機中 / Ready</div>
+
+    <audio id="audio" controls preload="metadata"></audio>
+
+    <div class="footnote">再生されない場合は、上のコントロール（▶）からも再生できます。</div>
+  </div>
+
+<script>
+const STEPS = [{"id": 1, "ja": "この点滴は米海軍病院で入れたものですか？", "en": "Was this IV line placed at the U.S. Naval Hospital?"}, {"id": 2, "ja": "この点滴が注入圧に耐えられるか確実ではないので、安全のため新しく入れ直します。", "en": "We're not sure if this IV line can withstand the injection pressure, so just to be safe, we'll insert a new one."}, {"id": 3, "ja": "上腕に駆血帯を巻きます。血管を確認しますね。", "en": "I'll place a tourniquet on your upper arm. Let me check your veins."}, {"id": 4, "ja": "手を握って、数秒そのままでいてください。", "en": "Please make a fist and hold it for a few seconds."}, {"id": 5, "ja": "アルコールで消毒します。アルコールでアレルギーや皮膚のかぶれはありますか？", "en": "I'll clean the area with alcohol. Do you have any allergies or skin reactions to alcohol?"}, {"id": 6, "ja": "針を入れるとき、少し押される感じやチクッとする痛みがあるかもしれません。", "en": "You might feel a little pressure or sting during the insertion."}, {"id": 7, "ja": "腕を動かさないでください。", "en": "Please keep your arm still."}, {"id": 8, "ja": "今、針を入れます。少しチクッとします。", "en": "I'll insert the needle now. You might feel a quick pinch."}, {"id": 9, "ja": "入りました。ちゃんと通るか確認のためにフラッシュします。", "en": "It's in. I'll flush it to make sure it's working."}, {"id": 10, "ja": "問題なさそうです。", "en": "It looks good."}];
+
+const stepSelect = document.getElementById('stepSelect');
+const jpText = document.getElementById('jpText');
+const enText = document.getElementById('enText');
+const audio = document.getElementById('audio');
+const statusText = document.getElementById('statusText');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+let idx = 0;
+
+function audioSrcFor(stepId) {
+  const n = String(stepId).padStart(2, '0');
+  return `audio/${n}.caf`;
+}
+
+function render() {
+  const s = STEPS[idx];
+  jpText.textContent = s.ja;
+  enText.textContent = s.en;
+
+  stepSelect.value = String(s.id);
+
+  audio.src = audioSrcFor(s.id);
+  audio.load();
+
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === STEPS.length - 1;
+
+  statusText.textContent = '待機中 / Ready';
+}
+
+function setIdx(newIdx) {
+  idx = Math.max(0, Math.min(STEPS.length - 1, newIdx));
+  render();
+}
+
+function play() {
+  statusText.textContent = '再生中 / Playing';
+  audio.play().catch(() => {
+    // iOS may block autoplay; user gesture is required.
+    statusText.textContent = '再生できません。再生ボタンをもう一度押してください / Tap Play again';
+  });
+}
+
+document.getElementById('playBtn').addEventListener('click', () => play());
+document.getElementById('pauseBtn').addEventListener('click', () => {
+  audio.pause();
+  statusText.textContent = '一時停止 / Paused';
+});
+document.getElementById('replayBtn').addEventListener('click', () => {
+  audio.currentTime = 0;
+  play();
+});
+
+prevBtn.addEventListener('click', () => setIdx(idx - 1));
+nextBtn.addEventListener('click', () => setIdx(idx + 1));
+
+stepSelect.addEventListener('change', (e) => {
+  const id = Number(e.target.value);
+  const found = STEPS.findIndex(x => x.id === id);
+  if (found >= 0) setIdx(found);
+});
+
+audio.addEventListener('ended', () => {
+  statusText.textContent = '終了 / Done';
+});
+
+function init() {
+  // populate select
+  STEPS.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = String(s.id);
+    opt.textContent = `${String(s.id).padStart(2,'0')}. ${s.ja}`;
+    stepSelect.appendChild(opt);
+  });
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
